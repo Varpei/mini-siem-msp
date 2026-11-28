@@ -11,7 +11,8 @@ quote-style = "double"
 indent-style = "space"
 
 [tool.pytest.ini_options]
-testpaths = ["_framework/scripts/tests", "_framework/tests"]
+testpaths = ["_framework/scripts/tests", "_framework/tests", "tests"]
+pythonpath = ["."]
 
 [tool.mypy]
 ignore_missing_imports = true
@@ -19,3 +20,6 @@ check_untyped_defs = false
 implicit_optional = true
 disable_error_code = ["var-annotated", "union-attr", "index"]
 files = ["_framework/scripts"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "_framework", "examples"]

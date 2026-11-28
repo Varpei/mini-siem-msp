@@ -1,0 +1,52 @@
+# docs/MSIEM/registry.yaml (registry central do projeto mini-siem-msp)
+#
+# Este repositório faz os dois papéis: guarda o central (docs/MSIEM/) e o
+# código (app/, tests/, docs/sdd/). As SDDs do MSIEM vivem em docs/sdd/.
+# Regras: _framework/rules/workflow-rules.yaml
+
+project: "MSIEM"
+framework_version: "2.8.0"
+repository: "https://github.com/Varpei/mini-siem-msp"
+repository_status: active
+
+documents:
+  - id: RFC-MSIEM-0001
+    type: RFC
+    title: "Épico 1: API de ingestão autenticada e assinada do Mini-SIEM multi-tenant"
+    status: in_review
+    owner: "Varpei"
+    created: "2026-11-28"
+    updated: "2026-11-28"
+    relates_to: [ADR-MSIEM-0001, SPEC-MSIEM-0001]
+    requires_adr: true
+    decision_gate_criteria_met: [novo_padrao_arquitetural, troca_tecnologia_vendor, trade_off_tecnico_relevante]
+    path: "docs/MSIEM/01-rfc/RFC-MSIEM-0001.md"
+    tags: [epico-1, ingestao, appsec, multi-tenant]
+
+  - id: ADR-MSIEM-0001
+    type: ADR
+    title: "FastAPI com API key em hash, HMAC-SHA256 anti-replay e rate limit em memória na ingestão"
+    status: in_review
+    owner: "Varpei"
+    created: "2026-11-28"
+    updated: "2026-11-28"
+    relates_to: [RFC-MSIEM-0001, SPEC-MSIEM-0001]
+    parent_rfc: RFC-MSIEM-0001
+    strategic_impact: false
+    provenance: authored
+    path: "docs/MSIEM/02-adr/ADR-MSIEM-0001.md"
+    tags: [epico-1, ingestao, appsec, fastapi]
+
+  - id: SPEC-MSIEM-0001
+    type: SPEC
+    title: "Épico 1: ingestão segura POST /api/v1/ingest com autenticação, assinatura, anti-replay, rate limit e normalização"
+    status: in_review
+    owner: "Varpei"
+    created: "2026-11-28"
+    updated: "2026-11-28"
+    relates_to: [RFC-MSIEM-0001, ADR-MSIEM-0001, SDD-MSIEM-0001]
+    parent_rfc: RFC-MSIEM-0001
+    parent_adr: ADR-MSIEM-0001
+    sizing: large
+    path: "docs/MSIEM/03-spec/SPEC-MSIEM-0001.md"
+    tags: [epico-1, ingestao, appsec, multi-tenant]

@@ -641,3 +641,18 @@ documents:
     relates_to: [SDD-DTF-0062, SDD-DTF-0063, SDD-DTF-0064]
     path: "docs/sdd/SDD-DTF-0065.md"
     tags: [render_prompts, core_facts, check_renderings, testes, mutacoes, tooling]
+  - id: SDD-MSIEM-0001
+    type: SDD
+    title: "Épico 1: ingestão segura POST /api/v1/ingest (auth por hash, HMAC anti-replay, rate limit, normalização e suíte de segurança)"
+    status: in_review
+    owner: "Varpei"
+    created: "2026-11-28"
+    updated: "2026-11-28"
+    relates_to: [SPEC-MSIEM-0001, ADR-MSIEM-0001, RFC-MSIEM-0001]
+    source_docs:
+      - id: SPEC-MSIEM-0001
+        url: "https://github.com/Varpei/mini-siem-msp/blob/main/docs/MSIEM/03-spec/SPEC-MSIEM-0001.md"
+      - id: ADR-MSIEM-0001
+        url: "https://github.com/Varpei/mini-siem-msp/blob/main/docs/MSIEM/02-adr/ADR-MSIEM-0001.md"
+    path: "docs/sdd/SDD-MSIEM-0001.md"
+    tags: [epico-1, ingestao, appsec, multi-tenant]

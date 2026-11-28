@@ -1,0 +1,6 @@
+# Dependências da aplicação mini-siem-msp (SDD-MSIEM-0001). As do framework
+# de documentação continuam em requirements.txt.
+fastapi==0.165.0
+httpx==0.29.0
+pydantic==2.13.5
+bandit==1.9.4
